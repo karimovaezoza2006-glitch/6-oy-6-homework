@@ -1,9 +1,5 @@
 @import "tailwindcss";
-@import url(https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap);
 
-body {
-  font-family: 'Lexend Deca', sans-serif;
-}
 .container1{
   max-width: 1450px;
   margin: 0 auto;
