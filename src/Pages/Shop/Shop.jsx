@@ -9,13 +9,13 @@ export default function Shop() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    API.get("/bmw")
-      .then(res => setProducts(res.data))
-      .catch(err => console.error("API error:", err))
+    API.get("/products2")   // TO‘G‘RI YO‘L
+      .then((res) => setProducts(res.data))
+      .catch((err) => console.error("API error:", err))
       .finally(() => setLoading(false));
   }, []);
 
-  const filtered = (products || []).filter(p =>
+  const filtered = products.filter((p) =>
     p.title?.toLowerCase().includes(filter.toLowerCase())
   );
 
@@ -26,13 +26,15 @@ export default function Shop() {
         placeholder="Mahsulot qidirish..."
         className="w-full p-3 border rounded-lg mb-6"
         value={filter}
-        onChange={e => setFilter(e.target.value)}
+        onChange={(e) => setFilter(e.target.value)}
       />
 
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {loading
           ? [...Array(6)].map((_, i) => <SkeletonCard key={i} />)
-          : filtered.map(item => <ProductCard key={item.id} item={item} />)}
+          : filtered.map((item) => (
+              <ProductCard key={item.id} item={item} />
+            ))}
       </div>
     </div>
   );

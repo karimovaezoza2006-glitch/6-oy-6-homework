@@ -1,73 +1,63 @@
+import React from "react";
 import { useCart } from "../../context/CartContext";
-import { Trash2 } from "lucide-react";
 
-export default function Cart() {
-  const { cartItems, addToCart, removeFromCart } = useCart();
-
-  const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const shipping = 16;
-  const total = subtotal + shipping;
+export default function CartPage() {
+  const { cart = [], addToCart, decreaseCart, totalPrice = 0 } = useCart() || {};
 
   return (
-    <div className="container mx-auto py-10">
-      <h2 className="text-2xl font-bold mb-6">Shopping Cart</h2>
-      {cartItems.length === 0 ? (
-        <p>Your cart is empty</p>
+    <div className="max-w-4xl mx-auto mt-32 px-5">
+      <h1 className="text-3xl font-bold mb-6">Shopping Cart</h1>
+
+      {cart.length === 0 ? (
+        <p className="text-lg text-gray-600">Korzinka bo‘sh</p>
       ) : (
-        <div className="grid grid-cols-12 gap-4">
-          <div className="col-span-8">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th>Price</th>
-                  <th>Quantity</th>
-                  <th>Total</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {cartItems.map((item) => (
-                  <tr key={item.id} className="border-b">
-                    <td className="flex items-center gap-3 py-3">
-                      <img src={item.image} alt={item.title} className="w-16 h-16 object-cover rounded" />
-                      {item.title}
-                    </td>
-                    <td>${item.price.toFixed(2)}</td>
-                    <td>
-                      <div className="flex items-center gap-2">
-                        <button onClick={() => addToCart(item)} className="px-2 bg-green-600 text-white rounded">+</button>
-                        {item.quantity}
-                        <button
-                          onClick={() =>
-                            item.quantity > 1
-                              ? addToCart({ ...item, quantity: -1 })
-                              : removeFromCart(item.id)
-                          }
-                          className="px-2 bg-red-600 text-white rounded"
-                        >
-                          -
-                        </button>
-                      </div>
-                    </td>
-                    <td>${(item.price * item.quantity).toFixed(2)}</td>
-                    <td>
-                      <button onClick={() => removeFromCart(item.id)}>
-                        <Trash2 className="w-5 h-5 text-red-500" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        cart.map((item) => (
+          <div
+            key={item.id}
+            className="flex items-center justify-between p-4 shadow rounded-lg mb-4"
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="w-24 h-24 rounded-lg object-cover"
+            />
+
+            <div className="w-1/3">
+              <h2 className="font-bold">{item.title}</h2>
+              <p>{item.price} so‘m</p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => decreaseCart(item.id)}
+                className="px-3 py-1 bg-gray-200 rounded"
+                aria-label={`Miqdorni kamaytirish: ${item.title}`}
+              >
+                -
+              </button>
+
+              <span className="text-lg font-bold">{item.qty}</span>
+
+              <button
+                onClick={() => addToCart(item)}
+                className="px-3 py-1 bg-gray-200 rounded"
+                aria-label={`Miqdorni oshirish: ${item.title}`}
+              >
+                +
+              </button>
+            </div>
+
+            <div className="font-bold">
+              {item.price * item.qty} so‘m
+            </div>
           </div>
-          <div className="col-span-4 bg-gray-100 p-4 rounded">
-            <h3 className="font-semibold mb-4">Cart Totals</h3>
-            <p>Subtotal: ${subtotal.toFixed(2)}</p>
-            <p>Shipping: ${shipping}</p>
-            <p className="font-bold mt-2">Total: ${total.toFixed(2)}</p>
-            <button className="mt-4 w-full bg-green-600 text-white py-2 rounded">Proceed to Checkout</button>
-          </div>
+        ))
+      )}
+
+      {/* Umumiy summa */}
+      {cart.length > 0 && (
+        <div className="text-2xl font-bold mt-8">
+          Umumiy summa: {totalPrice} so‘m
         </div>
       )}
     </div>

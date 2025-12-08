@@ -1,38 +1,36 @@
-import { useFavorites } from "../../context/FavoritesContext";
 import { useCart } from "../../context/CartContext";
-import { Trash2, ShoppingCart } from "lucide-react";
 
-export default function Favorites() {
-  const { favorites, toggleFavorite } = useFavorites();
-  const { addToCart } = useCart();
-
-  if (favorites.length === 0)
-    return <div className="container mx-auto py-10">You have no favorites yet.</div>;
+export default function FavoritesPage() {
+  // useCart() qaytgan qiymatni tekshiramiz va favorites uchun default bo'sh massiv beramiz
+  const { favorites = [], removeFavorite } = useCart() || {};
 
   return (
-    <div className="container mx-auto py-10">
-      <h2 className="text-2xl font-bold mb-6">Favorites</h2>
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {favorites.map((item) => (
-          <div key={item.id} className="p-4 bg-white rounded-xl shadow hover:shadow-lg transition">
-            <img
-              src={item.image}
-              alt={item.title}
-              className="w-full h-48 object-cover rounded-lg"
-            />
-            <h3 className="mt-3 font-semibold">{item.title}</h3>
-            <p className="text-green-600 font-bold">${item.price}</p>
-            <div className="flex justify-between mt-3">
-              <button onClick={() => toggleFavorite(item)}>
-                <Trash2 className="w-6 h-6 cursor-pointer text-red-500" />
-              </button>
-              <button onClick={() => addToCart(item)}>
-                <ShoppingCart className="w-6 h-6 cursor-pointer text-gray-400" />
+    <div className="max-w-5xl mx-auto mt-32 px-5">
+      <h1 className="text-3xl font-bold mb-6">Sevimlilar</h1>
+
+      {favorites.length === 0 ? (
+        <p className="text-gray-600 text-lg">Sevimlilar bo‘sh</p>
+      ) : (
+        <div className="grid md:grid-cols-3 gap-6">
+          {favorites.map(item => (
+            <div key={item.id} className="p-5 bg-white shadow rounded-lg">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="h-40 w-full object-cover rounded-lg"
+              />
+              <h2 className="text-xl font-semibold mt-3">{item.title}</h2>
+
+              <button
+                onClick={() => removeFavorite(item.id)}
+                className="mt-4 bg-red-600 text-white px-4 py-2 rounded-lg"
+              >
+                O‘chirish
               </button>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

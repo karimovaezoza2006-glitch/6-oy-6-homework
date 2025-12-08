@@ -7,7 +7,7 @@ import Blog from "./Pages/Blog/Blog";
 import Cart from "./Pages/Cart/Cart";
 import Favorites from "./Pages/Favorites/Favorites";
 import { FavoritesProvider } from "./context/FavoritesContext";
-import { CartProvider } from "./context/CartContext";
+import  CartProvider  from "./context/CartContext";
 
 export default function App() {
   return (
