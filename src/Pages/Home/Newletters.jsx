@@ -88,7 +88,7 @@ export default function NewsletterFullSection() {
 
     {/* Address */}
     <div className="flex items-start space-x-3">
-      <img src={location} className="w-[20px]" />
+      <img src={location}  />
       <p className="text-gray-700 text-sm leading-tight">
         70 West Buckingham Ave.<br />
         Farmingdale, NY 11735
@@ -99,12 +99,12 @@ export default function NewsletterFullSection() {
     <div className="flex items-center justify-end space-x-6 ">
 
       <div className="flex items-center space-x-2">
-        <img src={mail} className="w-[20px]" />
+        <img src={mail} />
         <p className="text-sm">contact@greenshop.com</p>
       </div>
 
       <div className="flex items-center space-x-2">
-        <img src={phone} className="w-[20px]" />
+        <img src={phone}  />
         <p className="text-sm">+88 01911 717 490</p>
       </div>
 
