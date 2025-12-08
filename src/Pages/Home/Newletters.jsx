@@ -9,7 +9,7 @@ import watering from "../../img/watering.png";
 import logo from "../../img/logo.svg";
 import location from "../../img/Location.svg";
 import mail from "../../img/mail.png";
-import phone from "../../img/calling.svg";
+import phone from "../../img/Calling.svg";
 
 export default function NewsletterFullSection() {
   useEffect(() => {
